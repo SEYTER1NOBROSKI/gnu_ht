@@ -1,0 +1,17 @@
+# $@ = target name (app3)
+# $^ = all prerequisites (main.o src1.o)
+app3: main.o src1.o
+	gcc $^ -o $@
+
+# $@ = target name (main.o)
+# $< = first prerequisite (main.c)
+main.o: main.c src1.h
+	gcc -c $< -o $@
+
+# $@ = target name (src1.o)
+# $< = first prerequisite (src1.c)
+src1.o: src1.c src1.h
+	gcc -c $< -o $@
+
+clean:
+	rm -f app3 main.o src1.o
